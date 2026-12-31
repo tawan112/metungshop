@@ -1,0 +1,4 @@
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
+import { VitePWA } from 'vite-plugin-pwa';
+export default defineConfig({build:{rollupOptions:{output:{manualChunks:{vendor:['react','react-dom'],charts:['recharts'],chartData:['d3-array','d3-color','d3-format','d3-interpolate','d3-path','d3-scale','d3-shape','d3-time','d3-time-format'],supabase:['@supabase/supabase-js'],icons:['lucide-react']}}}},plugins:[react(),VitePWA({registerType:'prompt',includeAssets:['favicon.png','apple-touch-icon.png'],manifest:{name:'MetungShop',short_name:'MetungShop',start_url:'/',display:'standalone',theme_color:'#58D1C6',background_color:'#F7F9F9',icons:[{src:'/pwa-192.png',sizes:'192x192',type:'image/png'},{src:'/pwa-512.png',sizes:'512x512',type:'image/png'},{src:'/pwa-maskable-512.png',sizes:'512x512',type:'image/png',purpose:'maskable'}]}})]});
